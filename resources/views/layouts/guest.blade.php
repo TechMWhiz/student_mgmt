@@ -15,15 +15,26 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
+        <div class="flex h-screen">
+            <!-- Left Side -->
+            <div class="w-1/2 bg-cover bg-center flex items-center justify-center text-white"
+                style="background-image: url('/images/image.png');">
+                <div class="bg-black bg-opacity-40 p-6 rounded text-center">
+                    <h1 class="text-5xl font-bold">
+                        Welcome to Student System
+                    </h1>
+                    <h1 class="mt-2 text-2xl">
+                        Where logging in is easier than passing finals.
+                    </h1>
+                </div>
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
+
+            <!-- Right Side -->
+            <div class="w-1/2 flex items-center justify-center bg-gray-100">
+                <div class="w-3/4 bg-white p-8 rounded shadow">
+                    {{ $slot }}
+                </div>
             </div>
         </div>
     </body>

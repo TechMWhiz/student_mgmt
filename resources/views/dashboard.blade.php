@@ -1,31 +1,34 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
+    <div class="py-12 bg-gray-50 min-h-screen">
+        <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-@if(auth()->user()->role === 'admin' || auth()->user()->role === 'teacher')
-                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg mb-6">
-                    <div class="p-6 text-gray-900">
-                        <p>You are logged in as <strong>{{ auth()->user()->role }}</strong></p>
-                        <a href="{{ route('students.index') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-4 inline-block">
-                            View Students
-                        </a>
-                    </div>
+            {{-- Welcome Section --}}
+            <div class="bg-white shadow-lg rounded-lg p-6 border-l-4 border-orange-500">
+                <h1 class="text-2xl font-bold text-gray-800 mb-2">
+                    Welcome to the Student System!
+                </h1>
+                <p class="text-gray-600">
+                    Manage student records and monitor system activities efficiently.
+                </p>
+            </div>
+
+            {{-- Role Section --}}
+            @if(auth()->user()->role === 'admin' || auth()->user()->role === 'teacher')
+                <div class="bg-white shadow-lg rounded-lg p-6 border-l-4 border-orange-500">
+                    <p class="text-gray-700">
+                        You are logged in as <strong class="text-orange-600">{{ auth()->user()->role }}</strong>.
+                    </p>
+
+                    <a href="{{ route('students.index') }}"
+                       class="mt-4 inline-block bg-orange-600 hover:bg-orange-500 text-white font-semibold py-2 px-5 rounded-lg shadow-lg shadow-orange-300/50 transition duration-200 ease-in-out">
+                        View Students
+                    </a>
                 </div>
             @else
-                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
-                    <strong>Access Denied</strong> - Student dashboard restricted.
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg shadow-sm">
+                    <strong>Access Denied</strong> — Student dashboard restricted.
                 </div>
             @endif
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("Welcome to the Student System!") }}
-                </div>
-            </div>
         </div>
     </div>
 </x-app-layout>

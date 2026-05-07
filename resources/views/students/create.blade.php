@@ -43,7 +43,7 @@
 
                         <div class="mb-4">
                             <x-input-label for="status" :value="__('Status')" />
-                            <select id="status" name="status" class="block mt-1 w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                            <select id="status" name="status"  class="block mt-1 w-full border-orange-300 bg-white text-gray-700 focus:border-orange-500 focus:ring-orange-500 rounded-md shadow-lg shadow-orange-300/50 transition duration-200 ease-in-out">
                                 <option value="1" {{ old('status', 1) ? 'selected' : '' }}>Active</option>
                                 <option value="0">Inactive</option>
                             </select>

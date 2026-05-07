@@ -1,46 +1,43 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Students') }}
-        </h2>
+        <div class="flex items-center justify-between">
+            @if (auth()->user()->role === 'admin')
+                <a href="{{ route('students.create') }}"
+                   class="bg-orange-600 hover:bg-orange-500 text-white font-semibold py-2 px-4 rounded-lg shadow-lg shadow-orange-300/50 transition duration-200 ease-in-out">
+                    Add New Student
+                </a>
+            @endif
+        </div>
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-12 bg-gray-50 min-h-screen">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    @if (session('success'))
-                        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-                            {{ session('success') }}
-                        </div>
-                    @endif
-
-                    <div class="mb-4">
-                        @if (auth()->user()->role === 'admin')
-                            <a href="{{ route('students.create') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                                Add New Student
-                            </a>
-                        @endif
+            <div class="bg-white shadow-lg rounded-lg p-6 border-l-4 border-orange-500">
+                @if (session('success'))
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                        {{ session('success') }}
                     </div>
+                @endif
 
-                    <table class="min-w-full bg-white border border-gray-300">
-                        <thead>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full border border-gray-200 rounded-lg">
+                        <thead class="bg-orange-100 text-gray-700">
                             <tr>
-                                <th class="py-2 px-4 border-b">ID</th>
-                                <th class="py-2 px-4 border-b">Name</th>
-                                <th class="py-2 px-4 border-b">Email</th>
-                                <th class="py-2 px-4 border-b">Age</th>
-                                <th class="py-2 px-4 border-b">Address</th>
-                                <th class="py-2 px-4 border-b">Course</th>
-                                <th class="py-2 px-4 border-b">Status</th>
+                                <th class="px-4 py-2 text-left">ID</th>
+                                <th class="px-4 py-2 text-left">Name</th>
+                                <th class="px-4 py-2 text-left">Email</th>
+                                <th class="px-4 py-2 text-left">Age</th>
+                                <th class="px-4 py-2 text-left">Address</th>
+                                <th class="px-4 py-2 text-left">Course</th>
+                                <th class="px-4 py-2 text-left">Status</th>
                                 @if(auth()->user()->role === 'admin')
-                                <th class="py-2 px-4 border-b">Actions</th>
+                                    <th class="px-4 py-2 text-left">Actions</th>
                                 @endif
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody class="text-gray-600">
                             @forelse ($students as $student)
-                                <tr>
+                                <tr class="hover:bg-orange-50 transition">
                                     <td class="py-2 px-4 border-b">{{ $student->id }}</td>
                                     <td class="py-2 px-4 border-b">{{ $student->name }}</td>
                                     <td class="py-2 px-4 border-b">{{ $student->email }}</td>
@@ -53,19 +50,27 @@
                                         </span>
                                     </td>
                                     @if(auth()->user()->role === 'admin')
-                                    <td class="py-2 px-4 border-b">
-                                        <a href="{{ route('students.edit', $student) }}" class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-1 px-2 rounded mr-2">Edit</a>
-                                        <form action="{{ route('students.destroy', $student) }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-2 rounded">Delete</button>
-                                        </form>
-                                    </td>
+                                        <td class="py-2 px-4 border-b">
+                                            <a href="{{ route('students.edit', $student) }}"
+                                               class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-1 px-3 rounded mr-2 transition duration-150 ease-in-out">
+                                                Edit
+                                            </a>
+                                            <form action="{{ route('students.destroy', $student) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit"
+                                                        class="bg-red-500 hover:bg-red-600 text-white font-semibold py-1 px-3 rounded transition duration-150 ease-in-out">
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </td>
                                     @endif
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="py-4 px-4 text-center">No students found.</td>
+                                    <td colspan="8" class="py-6 text-center text-gray-500 italic">
+                                        No students found.
+                                    </td>
                                 </tr>
                             @endforelse
                         </tbody>

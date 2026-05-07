@@ -19,7 +19,7 @@
         <!-- Role -->
         <div class="mt-4">
             <x-input-label for="role" :value="__('Role')" />
-            <select id="role" name="role" class="block mt-1 w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+            <select id="role" name="role" class="block mt-1 w-full border-orange-300 bg-white text-gray-700 focus:border-orange-500 focus:ring-orange-500 rounded-md shadow-lg shadow-orange-300/50" required>
                 <option value="">Select Role</option>
                 <option value="student" {{ old('role') == 'student' ? 'selected' : '' }}>Student</option>
                 <option value="teacher" {{ old('role') == 'teacher' ? 'selected' : '' }}>Teacher</option>
